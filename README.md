@@ -1,7 +1,6 @@
 # Submodularität – wann Greedy fast optimal ist – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-submodularitaet-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-submodularitaet-demo.streamlit.app/)**
 
 Elftes Stück der Reihe **Matroide und Submodularität** (Bereich Kombinatorik) in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Bisher war Greedy **optimal**, weil die Struktur ein Matroid ist. Die Demo fragt: Was bleibt, wenn die Zielfunktion nur **abnehmenden Zusatznutzen** hat (**submodular**, dazu monoton)? Greedy hat dann eine **Garantie**: mindestens 1 − (1 − 1/k)^k des Optimums bei höchstens k Elementen (gegen 1 − 1/e ≈ 63 %) und 1/2 unter einer **Matroidschranke**. Beide Zahlen sind **scharf** (konstruierte Familien), aber auf den Plänen der Reihe liegt Greedy im Median **beim Optimum** und meist nahe daran (bei 4 Farben exakt optimal in 51 von 100 Plänen). Nach dem Lauf gibt es eine **Schranke pro Instanz**; ohne Submodularität ist die Garantie nicht mehr abgesichert. Im Tab **Vielfalt (DPP)** wählt Greedy auf der Log-Determinante Punkte, die in 15 von 40 Punktwolken weiter auseinander liegen als bei „nur Qualität“ (in den übrigen 25 gleich weit, nie näher).
 
