@@ -185,7 +185,7 @@ def verdict_tight(k: int) -> tuple[str, str]:
         return "error", "Das Verhältnis der Familie ist nicht gleich der Garantie. Das darf nicht sein: Rechenfehler."
     return "success", (
         f"Für k = {k}: Greedy deckt **{zahl(t['greedy'])}** von **{zahl(t['opt'])}** Haushalten ab, das sind genau **{prozent(float(t['ratio']), 2)} %**, "
-        f"also **{t['ratio']}** = 1 − (1 − 1/{k})^{k}. Die Garantie ist **scharf**: Es gibt Instanzen, bei denen Greedy sie erreicht."
+        f"also **{t['ratio']}** = 1 − (1 − 1/{k})^{k} (bei Gleichstand zugunsten der Greedy-Mengen). Die Garantie ist **scharf**: Es gibt Instanzen, bei denen Greedy sie erreicht."
     )
 
 
@@ -213,7 +213,7 @@ def verdict_matroid(rows) -> tuple[str, str]:
     farbe, wald = rows[0], rows[2]
     return "info", (
         f"Auf den Plänen bleibt Greedy auch unter Matroidschranken weit über der Garantie 1/2: Farben im Minimum **{de(farbe['min'], 3)}**, Wald **{de(wald['min'], 3)}** "
-        f"(Greedy optimal bei {wald['optimal']} von {wald['plans']}). Die 1/2 erreicht nur die konstruierte Familie unten."
+        f"(Greedy optimal bei {wald['optimal']} von {wald['plans']}). Der 1/2 kommt Greedy auf diesen Plänen nicht nahe; die konstruierte Familie unten erreicht sie im Grenzwert."
     )
 
 

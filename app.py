@@ -97,7 +97,7 @@ with st.container(key="kopf"):
     st.title("📉 Submodularität – wann Greedy fast optimal ist")
 st.markdown(
     """
-Bisher war Greedy **optimal**, weil die Struktur ein Matroid ist. Was bleibt, wenn sie keins ist, aber **abnehmender Zusatznutzen** gilt? Dann heißt die Zielfunktion **submodular**: Der Zuwachs einer Leitung **nimmt ab**, je mehr schon gewählt ist. Für solche Funktionen hat Greedy eine **Garantie**: mindestens **1 − (1 − 1/k)^k** des Optimums bei höchstens k Leitungen (nahe 63 % für große k) und **1/2** unter einer Matroidschranke. Beide Zahlen sind **scharf**, es gibt Instanzen, bei denen Greedy genau so viel erreicht, aber auf den Plänen der Reihe liegt Greedy fast immer **beim Optimum**. Nach dem Lauf gibt es eine **Schranke pro Instanz**, und ohne Submodularität fällt die Garantie. Im zweiten Tab: **Vielfalt** durch die Log-Determinante.
+Bisher war Greedy **optimal**, weil die Struktur ein Matroid ist. Was bleibt, wenn sie keins ist, aber **abnehmender Zusatznutzen** gilt? Dann heißt die Zielfunktion **submodular**: Der Zuwachs einer Leitung **nimmt ab**, je mehr schon gewählt ist. Für solche Funktionen hat Greedy eine **Garantie**: mindestens **1 − (1 − 1/k)^k** des Optimums bei höchstens k Leitungen (nahe 63 % für große k) und **1/2** unter einer Matroidschranke. Beide Zahlen sind **scharf**, es gibt Instanzen (mit ungünstigem Gleichstand), bei denen Greedy so viel erreicht, aber auf den Plänen der Reihe liegt Greedy im Median **beim Optimum** und meist nahe daran. Nach dem Lauf gibt es eine **Schranke pro Instanz**, und ohne Submodularität ist die Garantie nicht mehr abgesichert. Im zweiten Tab: **Vielfalt** durch die Log-Determinante.
 
 Dies ist das **elfte Stück** der Reihe „Matroide und Submodularität“. Beispiel: **Leitungen** wählen, die möglichst viele **Haushalte** abdecken. Weiter unten: fünf Experimente (🔬), eine **Spielwiese**, der Tab **Vielfalt**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Greedy auf Ausbreitung im Netz (Einflussmaximierung, CELF) zeigt die Netzwerkanalyse-Reihe.
 """
@@ -108,10 +108,10 @@ with st.expander("So hängt es zusammen", expanded=True):
         """
 1. **Abdeckung:** f(S) = Zahl der Haushalte, die von mindestens einer Leitung in S erreicht werden. **Submodular:** f(A + e) − f(A) ≥ f(B + e) − f(B) für A ⊆ B und e ∉ B (der Zuwachs nimmt ab). **Monoton:** Hinzufügen schadet nie.
 2. **Greedy:** in jeder Runde die zulässige Leitung mit dem größten Zuwachs nehmen. Die Zuwächse der Runden nehmen dabei nie zu.
-3. **Garantie:** Greedy erreicht bei monotoner submodularer f mindestens 1 − (1 − 1/k)^k des Optimums (k Leitungen) beziehungsweise 1/2 (Matroidschranke). Scharf: Es gibt Familien, bei denen genau das herauskommt.
+3. **Garantie:** Greedy erreicht bei monotoner submodularer f mindestens 1 − (1 − 1/k)^k des Optimums (k Leitungen) beziehungsweise 1/2 (Matroidschranke). Scharf: Es gibt Familien, bei denen (mit ungünstigem Gleichstand) genau das herauskommt.
 4. **Schranke nach dem Lauf:** Optimum ≤ f(S) + größtes Gewicht einer zulässigen Menge, wenn jede Leitung mit ihrem Zuwachs zu S gewichtet wird (bei Matroiden berechnet Greedy aus Stück 5 dieses Gewicht). Sie gilt für jede Instanz.
-5. **Ohne Submodularität** (zum Beispiel ein Bonus für ein Leitungspaar) gilt die Garantie nicht mehr.
-6. **Vielfalt:** log det(I + L_S) ist monoton und submodular; Greedy darauf wählt Punkte, die weiter auseinander liegen als „nur die beste Qualität“.
+5. **Ohne Submodularität** (zum Beispiel ein Bonus für ein Leitungspaar) ist die Garantie nicht mehr abgesichert.
+6. **Vielfalt:** log det(I + L_S) ist monoton und submodular; Greedy darauf wählt Punkte, die in 15 von 40 Punktwolken (k = 4, σ = 0,2) weiter auseinander liegen als bei „nur die beste Qualität“, in den übrigen 25 gleich weit, nie näher.
         """
     )
 
@@ -300,7 +300,7 @@ st.markdown(
 | **Kleine Grundmengen (höchstens 14 Leitungen)** | Das Optimum und die Zuwachs-Prüfung werden aus allen Mengen berechnet. Bei großen Instanzen gibt es kein Optimum zum Vergleichen; dort hilft nur die Schranke nach dem Lauf, und sie ist nicht immer besser als die Worst-Case-Garantie (Experiment 4). **(Stück 12)** |
 | **Greedy ohne Beschleunigung** | Jede Runde wertet alle Leitungen aus. Lazy Greedy und CELF sparen Auswertungen bei gleicher Wahl. **(Stück 12; Einflussmaximierung in der Netzwerkanalyse)** |
 | **Das Beispiel ist klein und zufällig** | Die Anteile gelten für die gezeigten Pläne (Seeds 0 bis 99), 40 Haushalte und die gewählte Reichweite, nicht allgemein. **(nicht allgemein)** |
-| **Log-Determinante** | log det(L_S) allein ist submodular, aber nicht monoton; erst mit dem „+ I“ gilt die Garantie. Gemessen an Zufallsinstanzen, nicht bewiesen. **(nicht in dieser Reihe)** |
+| **Log-Determinante** | log det(L_S) allein ist submodular, aber nicht allgemein monoton (ein Element mit Eigenwert unter 1 senkt sie); mit dem „+ I“ ist die Monotonie und damit die Garantie gegeben. Gemessen an Zufallsinstanzen, nicht bewiesen. **(nicht in dieser Reihe)** |
 """
 )
 
