@@ -221,7 +221,7 @@ def tight_family(k: int) -> dict:
 
 def half_family(eps: Fraction) -> dict:
     """Scharfe Familie für die Matroidschranke 1/2: Partitionsmatroid mit den Klassen {a, b} und {c} (je höchstens ein Element). a deckt Haushalt 1 (Gewicht 1 + ε), b Haushalt 2 (Gewicht 1), c Haushalt 1.
-    Greedy nimmt a (Zuwachs 1 + ε), danach bringt c nichts mehr; das Optimum ist b + c = 2."""
+    Greedy nimmt a (Zuwachs 1 + ε, Gleichstand mit c, a kommt zuerst), danach bringt c nichts mehr; das Optimum ist b + c = 2 + ε."""
     weights = {1: 1 + eps, 2: Fraction(1)}
     cover = {"a": {1}, "b": {2}, "c": {1}}
     cls = {"a": 0, "b": 0, "c": 1}

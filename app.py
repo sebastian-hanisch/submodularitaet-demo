@@ -218,7 +218,7 @@ with tab_exp:
         st.dataframe(matroid_table(mrows), hide_index=True, width="stretch")
         kind_v, text_v = verdict_matroid(mrows)
         getattr(st, kind_v)(text_v)
-    eps = st.select_slider("ε der Familie", options=list(C.EPS_CHOICES), value=0.1, key="eps_slider", help="Gewichtsvorsprung von a: Greedy nimmt a (1 + ε) und kann c nicht mehr nutzbringend ergänzen.")
+    eps = st.select_slider("ε der Familie", options=list(C.EPS_CHOICES), value=0.1, key="eps_slider", help="a und c decken Haushalt 1 (Gewicht 1 + ε), b deckt Haushalt 2 (Gewicht 1); a und b schließen sich aus. ε ist der Gewichtsvorsprung von Haushalt 1. a und c stehen gleich, Greedy nimmt wegen der Reihenfolge a und kann mit c nichts mehr dazugewinnen.")
     kind_v, text_v = verdict_half(float(eps))
     getattr(st, kind_v)(text_v)
 
@@ -300,7 +300,7 @@ st.markdown(
 | **Kleine Grundmengen (höchstens 14 Leitungen)** | Das Optimum und die Zuwachs-Prüfung werden aus allen Mengen berechnet. Bei großen Instanzen gibt es kein Optimum zum Vergleichen; dort hilft nur die Schranke nach dem Lauf, und sie ist nicht immer besser als die Worst-Case-Garantie (Experiment 4). **(Stück 12)** |
 | **Greedy ohne Beschleunigung** | Jede Runde wertet alle Leitungen aus. Lazy Greedy und CELF sparen Auswertungen bei gleicher Wahl. **(Stück 12; Einflussmaximierung in der Netzwerkanalyse)** |
 | **Das Beispiel ist klein und zufällig** | Die Anteile gelten für die gezeigten Pläne (Seeds 0 bis 99), 40 Haushalte und die gewählte Reichweite, nicht allgemein. **(nicht allgemein)** |
-| **Log-Determinante** | log det(L_S) allein ist submodular, aber nicht allgemein monoton (ein Element mit Eigenwert unter 1 senkt sie); mit dem „+ I“ ist die Monotonie und damit die Garantie gegeben. Gemessen an Zufallsinstanzen, nicht bewiesen. **(nicht in dieser Reihe)** |
+| **Log-Determinante** | log det(L_S) allein ist submodular, aber nicht allgemein monoton (ein Element mit Eigenwert unter 1 senkt sie); mit dem „+ I“ ist die Monotonie und damit die Garantie gegeben. Bewiesen über das Schur-Komplement (📐) und an 30 Zufallsmatrizen nachgemessen. **(nicht in dieser Reihe)** |
 """
 )
 
@@ -317,15 +317,15 @@ with st.expander("📐 Mathematische Formulierung"):
 | submodular | $\Delta(e \mid A) \ge \Delta(e \mid B)$ für $A \subseteq B$, $e \notin B$ |
 | Abdeckung | $f(S) = \lvert \bigcup_{e \in S} U_e \rvert$ (monoton und submodular) |
 
-**Greedy.** $S_0 = \emptyset$; $S_{i+1} = S_i \cup \{e\}$ mit $e \in \arg\max \{\Delta(e \mid S_i) : S_i \cup \{e\} \text{ zulässig}\}$. Bei submodularem $f$ und einer Matroidschranke nehmen die Zuwächse $\Delta(e_i \mid S_{i-1})$ nie zu (gemessen an allen Läufen der Pläne).
+**Greedy.** $S_0 = \emptyset$; $S_{i+1} = S_i \cup \{e\}$ mit $e \in \arg\max \{\Delta(e \mid S_i) : S_i \cup \{e\} \text{ zulässig}\}$. Bei submodularem $f$ und einer Matroidschranke nehmen die Zuwächse $\Delta(e_i \mid S_{i-1})$ nie zu: $e_{i+1}$ war schon eine Runde früher zulässig (Teilmengen zulässiger Mengen sind zulässig), und sein Zuwachs ist seither nicht gestiegen.
 
 **Garantien.** Für monotones submodulares $f$ mit $f(\emptyset) = 0$: Greedy mit höchstens $k$ Elementen erreicht mindestens $\big(1 - (1 - 1/k)^k\big)\, \mathrm{OPT}$ (für $k \to \infty$ gegen $1 - 1/e$), unter einer Matroidschranke mindestens $\tfrac12\, \mathrm{OPT}$. Die Familie mit $k$ optimalen Mengen aus je $k^k$ Haushalten erreicht die erste Zahl genau, die mit der Partition $\{a, b\}, \{c\}$ die zweite für $\varepsilon \to 0$.
 
 **Schranke nach dem Lauf.** Für das Greedy-Ergebnis $S$ und eine zulässige Menge $O$: $f(O) \le f(S \cup O) \le f(S) + \sum_{e \in O \setminus S} \Delta(e \mid S)$. Also gilt $\mathrm{OPT} \le f(S) + \max \{ \sum_{e \in I} \Delta(e \mid S) : I \text{ zulässig} \}$; bei einer Matroidschranke berechnet Greedy mit den Gewichten $\Delta(e \mid S)$ das Maximum.
 
-**Vielfalt.** $f(S) = \log\det(I + L_S)$ mit $L_{ij} = q_i q_j \exp(-d_{ij}^2 / 2\sigma^2)$: monoton und submodular (gemessen), Greedy mit $\log\det$ wählt Punkte mit großem Mindestabstand.
+**Vielfalt.** $f(S) = \log\det(I + L_S)$ mit $L_{ij} = q_i q_j \exp(-d_{ij}^2 / 2\sigma^2)$ ist monoton und submodular. Mit $M = I + L$ ist der Zuwachs $\Delta(e \mid S) = \log c(e \mid S)$ mit dem Schur-Komplement $c(e \mid S) = M_{ee} - M_{eS} M_{SS}^{-1} M_{Se}$, der bedingten Varianz von $e$ gegeben $S$ bei Kovarianz $M$. Sie wächst nicht, wenn $S$ wächst (submodular), und ist wegen des $+ I$ mindestens $1$ (monoton). Der Mindestabstand ist kein Ziel von $f$: Über 40 Punktwolken ($k = 4$, $\sigma = 0{,}2$) ist er bei Greedy 15-mal größer als bei „nur Qualität“ und 25-mal gleich groß.
 
-**Literatur.** Die Garantien $1 - (1 - 1/k)^k$ und $1/2$ für Greedy, Fehges Härteschranke $1 - 1/e$ und die spätere Verbesserung der $1/2$ bei Matroiden stehen in Auszügen zur Maximierung monotoner submodularer Funktionen unter einer Matroidschranke (IBM Research, Isabelle-Formalisierung `Submodular_Greedy`); instanzabhängige Schranken in arXiv 2008.05391; Vielfalt unter Matroidschranken in arXiv 1607.01551 (Quelle: Websuche, Auszüge, nicht gegen die Primärtexte geprüft; Nemhauser, Wolsey, Fisher 1978 und Schrijver nicht eingesehen). Die Schranke nach dem Lauf, die scharfen Familien und die Aussagen zur Log-Determinante sind hier hergeleitet beziehungsweise gemessen.
+**Literatur.** Die Garantien $1 - (1 - 1/k)^k$ und $1/2$ für Greedy, Feiges Härteschranke $1 - 1/e$ und die spätere Verbesserung der $1/2$ bei Matroiden stehen in Auszügen zur Maximierung monotoner submodularer Funktionen unter einer Matroidschranke (IBM Research, Isabelle-Formalisierung `Submodular_Greedy`); instanzabhängige Schranken in arXiv 2008.05391; Vielfalt unter Matroidschranken in arXiv 1607.01551 (Quelle: Websuche, Auszüge, nicht gegen die Primärtexte geprüft; Nemhauser, Wolsey, Fisher 1978 und Schrijver nicht eingesehen). Die Schranke nach dem Lauf, die scharfen Familien und die Aussagen zur Log-Determinante sind hier hergeleitet beziehungsweise gemessen.
         """
     )
 

@@ -102,6 +102,14 @@ def test_dpp():
     r = ev.dpp_series(4, 0.2)
     assert r["count"] == 40 and round(r["median_ratio"], 3) == 1.0 and r["below"] == 0
     assert [round(r["dist"][n], 3) for n in ("Log-Det-Greedy", "nur Qualität", "Zufall")] == [0.277, 0.227, 0.212]
+    pairs = []
+    for seed in range(C.DPP_SERIES):
+        w = ev.dpp_view(seed, 4, 0.2, 2)
+        g, q = w["sets"]["Log-Det-Greedy"], w["sets"]["nur Qualität"]
+        diff = A.min_distance(w["pts"], g) - A.min_distance(w["pts"], q)
+        pairs.append((g == q, (diff > 1e-12) - (diff < -1e-12)))
+    assert [pairs.count((True, 0)), pairs.count((False, 0)), pairs.count((False, 1)), sum(1 for _, s in pairs if s < 0)] == [23, 2, 15, 0]
+    assert "in 25 gleich groß (23-mal dieselbe Auswahl, 2-mal eine andere), nie kleiner" in README
     for text in ("**0,343** (Log-Det-Greedy), **0,089** (nur Qualität), **0,186** (Zufall)", "im Median **100,0 %**, Garantie (68,4 %) nie unterschritten", "im Median **0,277** gegen 0,227 (nur Qualität) und 0,212 (Zufall)"):
         assert text in README, text
 

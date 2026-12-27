@@ -228,7 +228,7 @@ def verdict_half(eps: float) -> tuple[str, str]:
         return "error", "Das Verhältnis der Familie liegt außerhalb von 1/2 bis 1. Das darf nicht sein: Rechenfehler."
     return "success", (
         f"Mit ε = {num(eps)}: Greedy nimmt **{', '.join(h['greedy'])}** (Wert {num(float(h['greedy_value']))}), das Optimum ist **{', '.join(h['opt'])}** (Wert {num(float(h['opt_value']))}); "
-        f"Verhältnis **{de(float(h['ratio']), 3)}**. Für ε → 0 geht es gegen 1/2: Die Matroid-Garantie ist scharf."
+        f"Verhältnis **{de(float(h['ratio']), 3)}**. a und c sind gleich viel wert, Greedy nimmt a nur wegen des Gleichstands. Für ε → 0 geht das Verhältnis gegen 1/2: Die Matroid-Garantie ist scharf."
     )
 
 
